@@ -28,7 +28,7 @@ RESOURCE database main_db {
 		return "", fmt.Errorf("API key is required")
 	}
 
-	url := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=%s", apiKey)
+	url := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=%s", apiKey)
 
 	systemPrompt := `You are an expert infrastructure transpiler. Your ONLY job is to translate natural language requests into the StratusDSL language.
 
