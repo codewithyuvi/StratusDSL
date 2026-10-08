@@ -19,9 +19,15 @@ func main() {
 
 	// 2. Transpile via AI
 	fmt.Println("[SYSTEM]: Transpiling to StratusDSL via AI...")
-	// We use "mock" here to simulate a successful API call without needing a real GEMINI_API_KEY for the demo.
-	// You can replace "mock" with a real Gemini API Key string when ready!
-	dslCode, err := transpiler.Transpile(englishInput, "mock")
+	
+	// Securely load the API key from the environment
+	apiKey := os.Getenv("GEMINI_API_KEY")
+	if apiKey == "" {
+		fmt.Println("[WARNING]: GEMINI_API_KEY environment variable not found. Falling back to 'mock' mode.")
+		apiKey = "mock"
+	}
+
+	dslCode, err := transpiler.Transpile(englishInput, apiKey)
 	if err != nil {
 		fmt.Printf("Transpiler Error: %v\n", err)
 		os.Exit(1)
