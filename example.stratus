@@ -1,0 +1,9 @@
+RESOURCE server my_first_server {
+    region: "us-west"
+    size: "large"
+}
+
+RESOURCE database backend_db {
+    engine: "mysql"
+    attach_to: "my_first_server"
+}

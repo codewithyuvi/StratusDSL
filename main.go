@@ -12,6 +12,65 @@ import (
 )
 
 func main() {
+	// If the user passes a file argument, run in File Mode
+	if len(os.Args) > 1 {
+		filename := os.Args[1]
+		
+		if !strings.HasSuffix(filename, ".stratus") {
+			fmt.Println("❌ Error: StratusDSL files must have a .stratus extension")
+			os.Exit(1)
+		}
+		
+		runFile(filename)
+		return
+	}
+
+	// Otherwise, run in Interactive AI Mode
+	runInteractiveCLI()
+}
+
+// runFile reads a .stratus file and compiles it directly (No AI involved)
+func runFile(filename string) {
+	fmt.Printf("☁️  StratusDSL Compiler ☁️\n")
+	fmt.Printf("---------------------------\n")
+	fmt.Printf("Compiling file: %s\n\n", filename)
+
+	content, err := os.ReadFile(filename)
+	if err != nil {
+		fmt.Printf("❌ Error reading file: %v\n", err)
+		os.Exit(1)
+	}
+
+	dslCode := string(content)
+
+	l := lexer.New(dslCode)
+	p := parser.New(l)
+	
+	program := p.ParseProgram()
+	
+	if len(p.Errors()) != 0 {
+		fmt.Println("❌ Compilation Failed! Syntax Errors:")
+		for _, msg := range p.Errors() {
+			fmt.Printf("\t- %s\n", msg)
+		}
+		os.Exit(1)
+	}
+
+	fmt.Println("[SYSTEM]: Compilation Successful. AST generated. Executing simulation...")
+	outputs, err := engine.Execute(program)
+	if err != nil {
+		fmt.Printf("❌ Execution Failed! Semantic Error:\n\t- %v\n", err)
+		os.Exit(1)
+	}
+
+	fmt.Println("\n✅ [EXECUTION SUCCESS]: Simulated Cloud Output:")
+	for _, out := range outputs {
+		fmt.Println(out)
+	}
+}
+
+// runInteractiveCLI runs the prompt loop with the AI Transpiler
+func runInteractiveCLI() {
 	fmt.Println("☁️  Welcome to StratusDSL Interactive CLI ☁️")
 	fmt.Println("-------------------------------------------")
 
@@ -44,7 +103,7 @@ func main() {
 		dslCode, err := transpiler.Transpile(englishInput, apiKey)
 		if err != nil {
 			fmt.Printf("❌ Transpiler Error: %v\n", err)
-			continue // Keep the CLI running for the next input
+			continue
 		}
 		
 		fmt.Printf("[GENERATED DSL]:\n%s\n\n", dslCode)
@@ -60,14 +119,14 @@ func main() {
 			for _, msg := range p.Errors() {
 				fmt.Printf("\t- %s\n", msg)
 			}
-			continue // Keep the CLI running
+			continue
 		}
 
 		fmt.Println("[SYSTEM]: Compilation Successful. AST generated. Executing simulation...")
 		outputs, err := engine.Execute(program)
 		if err != nil {
 			fmt.Printf("❌ Execution Failed! Semantic Error:\n\t- %v\n", err)
-			continue // Keep the CLI running
+			continue
 		}
 
 		fmt.Println("\n✅ [EXECUTION SUCCESS]: Simulated Cloud Output:")
