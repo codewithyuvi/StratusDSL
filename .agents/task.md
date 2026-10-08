@@ -32,9 +32,9 @@ This document tracks the end-to-end progress of the StratusDSL project.
 - [x] Write Unit Tests for Execution Engine
 
 ## Phase 4: AI Transpiler Frontend
-- [ ] Set up AI API SDK integration (Gemini)
-- [ ] Implement the Transpiler Service (wrapping the System Prompt)
-- [ ] Connect the Transpiler output directly to the Lexer input
+- [x] Set up AI API SDK integration (Gemini)
+- [x] Implement the Transpiler Service (wrapping the System Prompt)
+- [x] Connect the Transpiler output directly to the Lexer input
 
 ## Phase 5: Finalization & CLI
 - [ ] Build the `main.go` entrypoint CLI
