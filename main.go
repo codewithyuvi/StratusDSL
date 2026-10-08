@@ -1,8 +1,10 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
+	"strings"
 	"stratusdsl/src/engine"
 	"stratusdsl/src/lexer"
 	"stratusdsl/src/parser"
@@ -13,13 +15,6 @@ func main() {
 	fmt.Println("☁️  Welcome to StratusDSL Interactive CLI ☁️")
 	fmt.Println("-------------------------------------------")
 
-	// 1. Natural Language Input
-	englishInput := "Set up a medium web server in New York and attach a postgres database to it."
-	fmt.Printf("[USER INPUT]: %s\n\n", englishInput)
-
-	// 2. Transpile via AI
-	fmt.Println("[SYSTEM]: Transpiling to StratusDSL via AI...")
-	
 	// Securely load the API key from the environment
 	apiKey := os.Getenv("GEMINI_API_KEY")
 	if apiKey == "" {
@@ -27,40 +22,57 @@ func main() {
 		apiKey = "mock"
 	}
 
-	dslCode, err := transpiler.Transpile(englishInput, apiKey)
-	if err != nil {
-		fmt.Printf("Transpiler Error: %v\n", err)
-		os.Exit(1)
-	}
-	
-	fmt.Printf("[GENERATED DSL]:\n%s\n\n", dslCode)
+	scanner := bufio.NewScanner(os.Stdin)
 
-	// 3. Compile (Lexer + Parser)
-	fmt.Println("[SYSTEM]: Compiling StratusDSL (Lexing & Parsing)...")
-	l := lexer.New(dslCode)
-	p := parser.New(l)
-	
-	program := p.ParseProgram()
-	
-	if len(p.Errors()) != 0 {
-		fmt.Println("❌ Compilation Failed! The AI hallucinated invalid syntax:")
-		for _, msg := range p.Errors() {
-			fmt.Printf("\t- %s\n", msg)
+	for {
+		fmt.Print("\nEnter your infrastructure request (or type 'exit'):\n> ")
+		if !scanner.Scan() {
+			break
 		}
-		os.Exit(1)
-	}
+		
+		englishInput := strings.TrimSpace(scanner.Text())
+		if englishInput == "" {
+			continue
+		}
+		if strings.ToLower(englishInput) == "exit" {
+			fmt.Println("Goodbye! 👋")
+			break
+		}
 
-	// 4. Execution & Semantic Validation
-	fmt.Println("[SYSTEM]: Compilation Successful. AST generated. Executing simulation...")
-	outputs, err := engine.Execute(program)
-	if err != nil {
-		fmt.Printf("❌ Execution Failed! Semantic Error:\n\t- %v\n", err)
-		os.Exit(1)
-	}
+		fmt.Println("\n[SYSTEM]: Transpiling to StratusDSL via AI...")
+		
+		dslCode, err := transpiler.Transpile(englishInput, apiKey)
+		if err != nil {
+			fmt.Printf("❌ Transpiler Error: %v\n", err)
+			continue // Keep the CLI running for the next input
+		}
+		
+		fmt.Printf("[GENERATED DSL]:\n%s\n\n", dslCode)
 
-	// 5. Output
-	fmt.Println("\n✅ [EXECUTION SUCCESS]: Simulated Cloud Output:")
-	for _, out := range outputs {
-		fmt.Println(out)
+		fmt.Println("[SYSTEM]: Compiling StratusDSL (Lexing & Parsing)...")
+		l := lexer.New(dslCode)
+		p := parser.New(l)
+		
+		program := p.ParseProgram()
+		
+		if len(p.Errors()) != 0 {
+			fmt.Println("❌ Compilation Failed! The AI hallucinated invalid syntax:")
+			for _, msg := range p.Errors() {
+				fmt.Printf("\t- %s\n", msg)
+			}
+			continue // Keep the CLI running
+		}
+
+		fmt.Println("[SYSTEM]: Compilation Successful. AST generated. Executing simulation...")
+		outputs, err := engine.Execute(program)
+		if err != nil {
+			fmt.Printf("❌ Execution Failed! Semantic Error:\n\t- %v\n", err)
+			continue // Keep the CLI running
+		}
+
+		fmt.Println("\n✅ [EXECUTION SUCCESS]: Simulated Cloud Output:")
+		for _, out := range outputs {
+			fmt.Println(out)
+		}
 	}
 }
