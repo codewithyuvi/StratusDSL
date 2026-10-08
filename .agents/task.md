@@ -13,17 +13,17 @@ This document tracks the end-to-end progress of the StratusDSL project.
 - [x] Create AI Context Map (`.agents/AGENTS.md`)
 
 ## Phase 2: Compiler Backend (Golang)
-- [ ] Initialize Golang Module (`go mod init stratusdsl`)
-- [ ] Implement the **Lexer**
-  - [ ] Define Token Types
-  - [ ] Implement string scanning logic
-  - [ ] Write Unit Tests for Lexer
-- [ ] Implement the **AST** (Abstract Syntax Tree)
-  - [ ] Define Resource and Property Nodes
-- [ ] Implement the **Parser**
-  - [ ] Write Recursive Descent parsing logic
-  - [ ] Implement strict error handling for syntax errors
-  - [ ] Write Unit Tests for Parser
+- [x] Initialize Golang Module (`go mod init stratusdsl`)
+- [x] Implement the **Lexer**
+  - [x] Define Token Types
+  - [x] Implement string scanning logic
+  - [x] Write Unit Tests for Lexer
+- [x] Implement the **AST** (Abstract Syntax Tree)
+  - [x] Define Resource and Property Nodes
+- [x] Implement the **Parser**
+  - [x] Write Recursive Descent parsing logic
+  - [x] Implement strict error handling for syntax errors
+  - [x] Write Unit Tests for Parser
 
 ## Phase 3: Execution Engine
 - [ ] Implement the **AST Walker**
