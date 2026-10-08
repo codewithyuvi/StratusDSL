@@ -26,10 +26,10 @@ This document tracks the end-to-end progress of the StratusDSL project.
   - [x] Write Unit Tests for Parser
 
 ## Phase 3: Execution Engine
-- [ ] Implement the **AST Walker**
-- [ ] Implement Dependency/Semantic Validation
-- [ ] Implement the Simulation Output (JSON printing)
-- [ ] Write Unit Tests for Execution Engine
+- [x] Implement the **AST Walker**
+- [x] Implement Dependency/Semantic Validation
+- [x] Implement the Simulation Output (JSON printing)
+- [x] Write Unit Tests for Execution Engine
 
 ## Phase 4: AI Transpiler Frontend
 - [ ] Set up AI API SDK integration (Gemini)
