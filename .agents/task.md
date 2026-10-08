@@ -37,6 +37,6 @@ This document tracks the end-to-end progress of the StratusDSL project.
 - [x] Connect the Transpiler output directly to the Lexer input
 
 ## Phase 5: Finalization & CLI
-- [ ] Build the `main.go` entrypoint CLI
-- [ ] Write E2E (End-to-End) Tests
-- [ ] Final Walkthrough & Demo Script Creation
+- [x] Build the `main.go` entrypoint CLI
+- [x] Write E2E (End-to-End) Tests
+- [x] Final Walkthrough & Demo Script Creation
